@@ -80,10 +80,61 @@ lemlib::Chassis chassis(drivetrain,         // drivetrain settings
                         &steer_curve        // NEW
 );
 
+ASSET(path_txt);
+ASSET(path1_txt);
+ASSET(path2_txt);
+ASSET(path3_txt);
+ASSET(path4_txt);
+ASSET(path5_txt);
+
+void run_intake(int ms)
+{
+    intake.move(127);
+    pros::delay(ms);
+    intake.move(0);
+}
+
+void run_outtake(int ms)
+{
+    outtake.move(-127); // same direction as your L2 button
+    pros::delay(ms);
+    outtake.move(0);
+}
+
 void autonomous()
 {
+    // set chassis pose
     chassis.setPose(0, 0, 0);
-    chassis.moveToPoint(0, 30, 9999);
+    // lookahead distance: 15 inches
+    // timeout: 2000 ms
+    chassis.follow(path_txt, 15, 2000);
+    // follow the next path, but with the robot going backwards
+    chassis.follow(path_txt, 15, 2000, false);
+
+    run_outtake(1000); // run outtake for 1 second
+
+    chassis.follow(path1_txt, 15, 2000);
+    chassis.follow(path1_txt, 15, 2000, false);
+
+    run_intake(1000); // run intake for 1 second
+
+    chassis.follow(path2_txt, 15, 2000);
+    chassis.follow(path2_txt, 15, 2000, false);
+
+    run_outtake(1000); // run outtake for 1 second
+
+    chassis.follow(path3_txt, 15, 2000);
+    chassis.follow(path3_txt, 15, 2000, false);
+
+    run_intake(1000); // run intake for 1 second
+
+    chassis.follow(path4_txt, 15, 2000);
+    chassis.follow(path4_txt, 15, 2000, false);
+
+    run_outtake(1000); // run outtake for 1 second
+
+    chassis.follow(path5_txt, 15, 2000);
+    chassis.follow(path5_txt, 15, 2000, false);
 }
 
 // initialize function. Runs on program startup
@@ -92,7 +143,7 @@ void initialize()
     pros::lcd::initialize(); // initialize brain screen
 
     // TODO: RE-ENABLE CHASSIS CALIBRATION FOR PID
-    // chassis.calibrate(); // calibrate sensors
+    chassis.calibrate(); // calibrate sensors
     // print position to brain screen
     // Initialize the lift motor
     lift.set_encoder_units(pros::MotorEncoderUnits::degrees);

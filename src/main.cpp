@@ -160,7 +160,7 @@ void opcontrol()
 		{
 			if (!banshee_second)
 			{
-				banshee.move_absolute(-BANSHEE_ANGLE, 350);
+				banshee.move_absolute(-BANSHEE_ANGLE, 320);
 			}
 			else
 			{
