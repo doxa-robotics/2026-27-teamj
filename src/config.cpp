@@ -41,27 +41,27 @@ lemlib::OdomSensors sensors(&vertical_tracking_wheel, // vertical tracking wheel
 );
 
 // lateral PID controller
-lemlib::ControllerSettings lateral_controller(10,   // proportional gain (kP)
-                                              0,    // integral gain (kI)
-                                              23.5, // derivative gain (kD)
-                                              0,    // anti windup
-                                              0,    // small error range, in inches
-                                              0,    // small error range timeout, in milliseconds
-                                              0,    // large error range, in inches
-                                              0,    // large error range timeout, in milliseconds
-                                              2000  // maximum acceleration (slew)
+lemlib::ControllerSettings lateral_controller(6,   // proportional gain (kP)
+                                              0,   // integral gain (kI)
+                                              25,  // derivative gain (kD)
+                                              0,   // anti windup
+                                              1,   // small error range, in inches
+                                              100, // small error range timeout, in milliseconds
+                                              3,   // large error range, in inches
+                                              500, // large error range timeout, in milliseconds
+                                              3000 // maximum acceleration (slew)
 );
 
 // angular PID controller
-lemlib::ControllerSettings angular_controller(0, // proportional gain (kP)
-                                              0, // integral gain (kI)
-                                              0, // derivative gain (kD)
-                                              0, // anti windup
-                                              0, // small error range, in degrees
-                                              0, // small error range timeout, in milliseconds
-                                              0, // large error range, in degrees
-                                              0, // large error range timeout, in milliseconds
-                                              0  // maximum acceleration (slew)
+lemlib::ControllerSettings angular_controller(2,  // proportional gain (kP)
+                                              0,  // integral gain (kI)
+                                              10, // derivative gain (kD)
+                                              0,  // anti windup
+                                              0,  // small error range, in degrees
+                                              0,  // small error range timeout, in milliseconds
+                                              0,  // large error range, in degrees
+                                              0,  // large error range timeout, in milliseconds
+                                              0   // maximum acceleration (slew)
 );
 
 // drive curves
@@ -79,14 +79,12 @@ lemlib::Chassis chassis(drivetrain,         // drivetrain settings
                         &throttle_curve,    // NEW
                         &steer_curve        // NEW
 );
-
 ASSET(path_txt);
 ASSET(path1_txt);
 ASSET(path2_txt);
 ASSET(path3_txt);
 ASSET(path4_txt);
 ASSET(path5_txt);
-
 void run_intake(int ms)
 {
     intake.move(127);
