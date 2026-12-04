@@ -1,17 +1,19 @@
 #include "config.hpp"
 #include "main.h"
 #include "lemlib/api.hpp"
+#include "lemlib-tarball/api.hpp"
 
-ASSET(path_txt);
-ASSET(path1_txt);
-ASSET(path2_txt);
-ASSET(path3_txt);
-ASSET(path4_txt);
-void run_intake(int ms)
+// Import the tarball file as an asset
+ASSET(firstauton_txt);
+
+// Create a decoder for the tarball
+lemlib_tarball::Decoder path(firstauton_txt);
+
+void run_outtake_reverse(int ms)
 {
-    intake.move(127);
+    outtake.move(127);
     pros::delay(ms);
-    intake.move(0);
+    outtake.move(0);
 }
 
 void run_outtake(int ms)
@@ -23,20 +25,23 @@ void run_outtake(int ms)
 
 void autonomous()
 {
-    chassis.setPose(0, 0, 0);                      // start at x=0, y=0, facing forward
-    chassis.moveToPoint(0, 40, 999999, {}, false); // drive 40 inches forward, 3 s timeout, wait until done
+    // Set initial robot pose
+    chassis.setPose(-67.876, -6.105, 100);
+    // Follow paths by name
+    chassis.follow(path["first"], 15, 2000, true, false);
+    run_outtake(1000);
+
+    chassis.follow(path["second"], 15, 2000, true, false);
+    run_outtake_reverse(1000);
+
+    chassis.follow(path["third"], 15, 2000, true, false);
+    run_outtake(1000);
+
+    chassis.follow(path["fourth"], 15, 2000, true, false);
+    run_outtake_reverse(1000);
 }
 
-void autonomous_red()
-
-{
-}
-
-//-------------------Auton--Selection-------------------
-const char *auton_names[] = {"Blue", "Red", "Do nothing"};
-const int AUTON_COUNT = 3;
-int selected_auton = 0;
-
+/*
 void show_auton()
 {
     pros::lcd::print(6, "Auton: %s", auton_names[selected_auton]);
@@ -54,16 +59,4 @@ void on_right_button() // right screen button = next
     selected_auton = (selected_auton + 1) % AUTON_COUNT;
     show_auton();
 }
-
-void autonomous()
-{
-    switch (selected_auton)
-    {
-    case 0:
-        autonomous();
-        break;
-    case 1:
-        autonomous_red();
-        break;
-    }
-}
+*/

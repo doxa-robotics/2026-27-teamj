@@ -164,7 +164,7 @@ void opcontrol()
 			}
 			else
 			{
-				banshee.move_absolute(0.3 * BANSHEE_ANGLE, 240 );
+				banshee.move_absolute(0.3 * BANSHEE_ANGLE, 240);
 			}
 			banshee_second = !banshee_second;
 		}
