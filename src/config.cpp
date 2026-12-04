@@ -84,55 +84,59 @@ ASSET(path1_txt);
 ASSET(path2_txt);
 ASSET(path3_txt);
 ASSET(path4_txt);
-ASSET(path5_txt);
-void run_intake(int ms)
+
+void run_outtake_reverse(int ms)
 {
-    intake.move(127);
+    outtake.move(127);
     pros::delay(ms);
-    intake.move(0);
+    outtake.move(0);
 }
 
 void run_outtake(int ms)
 {
-    outtake.move(-127); // same direction as your L2 button
-    pros::delay(ms);
+    outtake.move(-127); // same direction as L2 button
     outtake.move(0);
 }
 
 void autonomous()
 {
     // set chassis pose
-    chassis.setPose(0, 0, 0);
+    chassis.setPose(-69.8, 0.268, 90);
     // lookahead distance: 15 inches
     // timeout: 2000 ms
     chassis.follow(path_txt, 15, 2000);
+    chassis.waitUntilDone();
     // follow the next path, but with the robot going backwards
     chassis.follow(path_txt, 15, 2000, false);
-
+    chassis.waitUntilDone();
     run_outtake(1000); // run outtake for 1 second
 
     chassis.follow(path1_txt, 15, 2000);
+    chassis.waitUntilDone();
     chassis.follow(path1_txt, 15, 2000, false);
-
-    run_intake(1000); // run intake for 1 second
+    chassis.waitUntilDone();
+    run_outtake_reverse(1000); // run outtake reverse for 1 second
 
     chassis.follow(path2_txt, 15, 2000);
-    chassis.follow(path2_txt, 15, 2000, false);
+    chassis.waitUntilDone();
 
+    chassis.follow(path2_txt, 15, 2000, false);
+    chassis.waitUntilDone();
     run_outtake(1000); // run outtake for 1 second
 
     chassis.follow(path3_txt, 15, 2000);
+    chassis.waitUntilDone();
     chassis.follow(path3_txt, 15, 2000, false);
+    chassis.waitUntilDone();
 
-    run_intake(1000); // run intake for 1 second
+    run_outtake_reverse(1000); // run outtake reverse for 1 second
 
     chassis.follow(path4_txt, 15, 2000);
+    chassis.waitUntilDone();
     chassis.follow(path4_txt, 15, 2000, false);
+    chassis.waitUntilDone();
 
     run_outtake(1000); // run outtake for 1 second
-
-    chassis.follow(path5_txt, 15, 2000);
-    chassis.follow(path5_txt, 15, 2000, false);
 }
 
 // initialize function. Runs on program startup

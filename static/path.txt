@@ -1,21 +1,48 @@
--65.843, -1.56, 77.518
--64.322, -2.859, 74.169
--62.791, -4.145, 70.662
--61.25, -5.421, 66.971
--59.7, -6.685, 63.064
--58.142, -7.938, 58.899
--56.574, -9.18, 54.416
--54.997, -10.41, 49.529
--53.409, -11.626, 44.103
--51.81, -12.827, 37.909
--50.197, -14.009, 30.481
--48.568, -15.169, 20.521
--47.202, -16.11, 0
--47.202, -16.11, 0
--30.729, -27.452, 0
+#PATH-POINTS-START Path
+-69.8, 0.268, 100
+-67.8, 0.228, 100
+-65.801, 0.189, 100
+-63.801, 0.15, 100
+-61.801, 0.111, 100
+-59.802, 0.071, 100
+-58.919, 0.054, 100
+-60.918, 0.093, 100
+-62.918, 0.133, 100
+-64.918, 0.172, 100
+-66.917, 0.211, 100
+-68.917, 0.25, 100
+-68.684, 0.224, 100
+-66.686, 0.145, 100
+-64.687, 0.067, 100
+-62.689, -0.011, 100
+-60.69, -0.09, 100
+-58.692, -0.168, 100
+-60.028, -0.113, 100
+-62.026, -0.031, 100
+-64.024, 0.05, 100
+-66.023, 0.132, 100
+-68.021, 0.213, 100
+-68.683, 0.261, 99.982
+-66.683, 0.241, 97.408
+-64.683, 0.221, 94.765
+-62.683, 0.201, 92.046
+-60.683, 0.181, 89.243
+-58.683, 0.161, 86.35
+-56.683, 0.141, 83.357
+-54.683, 0.121, 80.252
+-52.684, 0.101, 77.022
+-50.684, 0.081, 73.651
+-48.684, 0.061, 70.117
+-46.921, -0.194, 66.813
+-46.921, -2.194, 62.897
+-46.921, -4.194, 58.72
+-46.921, -6.194, 54.222
+-46.921, -8.194, 49.315
+-46.921, -10.194, 43.863
+-46.921, -12.194, 37.63
+-46.921, -14.194, 30.133
+-46.921, -16.194, 20
+-46.921, -16.779, 0
+-46.921, -16.779, 0
+-46.921, -36.779, 0
 endData
-127
-100
-200
--65.843, -1.56, -60.387, -6.259, -52.81, -12.321, -47.202, -16.11
-#PATH.JERRYIO-DATA {"appVersion":"0.11.0","format":"LemLib v0.5","gc":{"robotWidth":11.811023622047244,"robotHeight":11.811023622047244,"robotIsHolonomic":false,"showRobot":false,"uol":2.54,"pointDensity":2,"controlMagnetDistance":0.7750015500031,"fieldImage":{"displayName":"V5RC 2027 - Override","signature":"V5RC-Override-H2H-TopDownHighlighted-TileColor66_71","origin":{"__type":"built-in"}},"coordinateSystem":"VEX Gaming Positioning System"},"paths":[{"segments":[{"controls":[{"uid":"kwiZ3Bb6Cs","x":-65.84345788357247,"y":-1.5604436635514138,"lock":false,"visible":true,"heading":0,"__type":"end-point"},{"uid":"Qa7ctLgg64","x":-60.3874907418219,"y":-6.258637591169958,"lock":false,"visible":true,"__type":"control"},{"uid":"QRPaVd79t2","x":-52.80975860050167,"y":-12.32082330422616,"lock":false,"visible":true,"__type":"control"},{"uid":"kiRhrGIhYj","x":-47.20223681592469,"y":-16.109689374886266,"lock":false,"visible":true,"heading":0,"__type":"end-point"}],"speedProfiles":[],"lookaheadKeyframes":[],"uid":"LTEhLOUowj"}],"pc":{"speedLimit":{"minLimit":{"value":0,"label":"0"},"maxLimit":{"value":127,"label":"127"},"step":1,"from":20,"to":100},"bentRateApplicableRange":{"minLimit":{"value":0,"label":"0"},"maxLimit":{"value":1,"label":"1"},"step":0.001,"from":0,"to":0.1},"maxDecelerationRate":127},"name":"Path","uid":"BDdLNCcNNl","lock":false,"visible":true},{"segments":[{"controls":[{"uid":"n0b8QRs44m","x":-47.20223681592469,"y":-16.109689374886266,"lock":false,"visible":true,"heading":0,"__type":"end-point"},{"uid":"KCNC5XbgCw","x":-65.69190324074607,"y":-1.5604436635514138,"lock":false,"visible":true,"heading":0,"__type":"end-point"}],"speedProfiles":[],"lookaheadKeyframes":[],"uid":"xEwME9hIfG"},{"controls":[{"uid":"KCNC5XbgCw","x":-65.69190324074607,"y":-1.5604436635514138,"lock":false,"visible":true,"heading":0,"__type":"end-point"},{"uid":"3zSmSfDBQp","x":-63.26702895552359,"y":-1.4088890207250124,"lock":false,"visible":true,"__type":"control"},{"uid":"nPPXY45PX2","x":-61.44837324160673,"y":-1.1057797350721952,"lock":false,"visible":true,"__type":"control"},{"uid":"xNpsbHSH49","x":-59.17505359921066,"y":-1.4088890207250124,"lock":false,"visible":true,"heading":0,"__type":"end-point"}],"speedProfiles":[],"lookaheadKeyframes":[],"uid":"4qfCESCYIg"},{"controls":[{"uid":"xNpsbHSH49","x":-59.17505359921066,"y":-1.4088890207250124,"lock":false,"visible":true,"heading":0,"__type":"end-point"},{"uid":"IinsKmpVWk","x":-60.53904538464831,"y":-1.2573343778986112,"lock":false,"visible":true,"__type":"control"},{"uid":"AumaSSmKZh","x":-62.81236502704437,"y":-1.71199830637783,"lock":false,"visible":true,"__type":"control"},{"uid":"Gaz2kTgeEn","x":-65.84345788357247,"y":-1.71199830637783,"lock":false,"visible":true,"heading":0,"__type":"end-point"}],"speedProfiles":[],"lookaheadKeyframes":[],"uid":"OPGsm4yABn"},{"controls":[{"uid":"Gaz2kTgeEn","x":-65.84345788357247,"y":-1.71199830637783,"lock":false,"visible":true,"heading":0,"__type":"end-point"},{"uid":"Xf2SIrMxBq","x":-64.63102074096123,"y":-1.5604436635514138,"lock":false,"visible":true,"__type":"control"},{"uid":"TgBip2oLyJ","x":-61.44837324160673,"y":-1.2573343778986112,"lock":false,"visible":true,"__type":"control"},{"uid":"RfoTZNPsUG","x":-59.17505359921066,"y":-1.2573343778986112,"lock":false,"visible":true,"heading":0,"__type":"end-point"}],"speedProfiles":[],"lookaheadKeyframes":[],"uid":"cx3QJSQVn3"},{"controls":[{"uid":"RfoTZNPsUG","x":-59.17505359921066,"y":-1.2573343778986112,"lock":false,"visible":true,"heading":0,"__type":"end-point"},{"uid":"28gAWsp2VD","x":-56.901733956814596,"y":-1.2573343778986112,"lock":false,"visible":true,"__type":"control"},{"uid":"VWWH44a6qV","x":-43.564925388090984,"y":-10.199058304656496,"lock":false,"visible":true,"__type":"control"},{"uid":"VudaoGWFhS","x":-26.59080539153365,"y":-19.595446159893584,"lock":false,"visible":true,"heading":0,"__type":"end-point"}],"speedProfiles":[],"lookaheadKeyframes":[],"uid":"4DqbK2riCc"}],"pc":{"speedLimit":{"minLimit":{"value":0,"label":"0"},"maxLimit":{"value":127,"label":"127"},"step":1,"from":20,"to":100},"bentRateApplicableRange":{"minLimit":{"value":0,"label":"0"},"maxLimit":{"value":1,"label":"1"},"step":0.001,"from":0,"to":0.1},"maxDecelerationRate":127},"name":"Path","uid":"nLAv6YmySH","lock":false,"visible":true},{"segments":[{"controls":[{"uid":"UDHJx9WN0O","x":-26.59080539153365,"y":-19.595446159893584,"lock":false,"visible":true,"heading":0,"__type":"end-point"},{"uid":"KKdI7toOJ9","x":-47.05068217309828,"y":-30.962044371873933,"lock":false,"visible":true,"heading":0,"__type":"end-point"}],"speedProfiles":[],"lookaheadKeyframes":[],"uid":"bUoRr7W4SG"}],"pc":{"speedLimit":{"minLimit":{"value":0,"label":"0"},"maxLimit":{"value":127,"label":"127"},"step":1,"from":20,"to":100},"bentRateApplicableRange":{"minLimit":{"value":0,"label":"0"},"maxLimit":{"value":1,"label":"1"},"step":0.001,"from":0,"to":0.1},"maxDecelerationRate":127},"name":"Path","uid":"QpYD1oRCF2","lock":false,"visible":true},{"segments":[{"controls":[{"uid":"P9X2vly6rs","x":-47.05068217309828,"y":-30.962044371873933,"lock":false,"visible":true,"heading":0,"__type":"end-point"},{"uid":"WjiQdkDKNr","x":-47.656900744403906,"y":-42.17708794102788,"lock":false,"visible":true,"heading":0,"__type":"end-point"}],"speedProfiles":[],"lookaheadKeyframes":[],"uid":"0JjI02Xp6e"}],"pc":{"speedLimit":{"minLimit":{"value":0,"label":"0"},"maxLimit":{"value":127,"label":"127"},"step":1,"from":20,"to":100},"bentRateApplicableRange":{"minLimit":{"value":0,"label":"0"},"maxLimit":{"value":1,"label":"1"},"step":0.001,"from":0,"to":0.1},"maxDecelerationRate":127},"name":"Path","uid":"Aojk1xhIvf","lock":false,"visible":true},{"segments":[{"controls":[{"uid":"7QiJdQjjoH","x":-47.656900744403906,"y":-42.025533298201466,"lock":false,"visible":true,"heading":0,"__type":"end-point"},{"uid":"2dMaUFFR6G","x":-47.05068217309828,"y":-30.962044371873933,"lock":false,"visible":true,"heading":0,"__type":"end-point"}],"speedProfiles":[],"lookaheadKeyframes":[],"uid":"6wtTyfdiKW"}],"pc":{"speedLimit":{"minLimit":{"value":0,"label":"0"},"maxLimit":{"value":127,"label":"127"},"step":1,"from":20,"to":100},"bentRateApplicableRange":{"minLimit":{"value":0,"label":"0"},"maxLimit":{"value":1,"label":"1"},"step":0.001,"from":0,"to":0.1},"maxDecelerationRate":127},"name":"Path","uid":"MUID435ZRA","lock":false,"visible":true},{"segments":[{"controls":[{"uid":"sjVQBSw9fW","x":-47.20223681592469,"y":-31.113599014700334,"lock":false,"visible":true,"heading":0,"__type":"end-point"},{"uid":"qfE4dPJrYT","x":-62.96391966987078,"y":-58.79352200726406,"lock":false,"visible":true,"heading":34.000000000000014,"__type":"end-point"}],"speedProfiles":[],"lookaheadKeyframes":[],"uid":"ZjR7m2KOIO"}],"pc":{"speedLimit":{"minLimit":{"value":0,"label":"0"},"maxLimit":{"value":127,"label":"127"},"step":1,"from":20,"to":100},"bentRateApplicableRange":{"minLimit":{"value":0,"label":"0"},"maxLimit":{"value":1,"label":"1"},"step":0.001,"from":0,"to":0.1},"maxDecelerationRate":127},"name":"Path","uid":"TXfjhgtgFH","lock":false,"visible":true}]}
