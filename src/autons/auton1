@@ -1,0 +1,69 @@
+#include "config.hpp"
+#include "main.h"
+#include "lemlib/api.hpp"
+
+ASSET(path_txt);
+ASSET(path1_txt);
+ASSET(path2_txt);
+ASSET(path3_txt);
+ASSET(path4_txt);
+void run_intake(int ms)
+{
+    intake.move(127);
+    pros::delay(ms);
+    intake.move(0);
+}
+
+void run_outtake(int ms)
+{
+    outtake.move(-127); // same direction as your L2 button
+    pros::delay(ms);
+    outtake.move(0);
+}
+
+void autonomous()
+{
+    chassis.setPose(0, 0, 0);                      // start at x=0, y=0, facing forward
+    chassis.moveToPoint(0, 40, 999999, {}, false); // drive 40 inches forward, 3 s timeout, wait until done
+}
+
+void autonomous_red()
+
+{
+}
+
+//-------------------Auton--Selection-------------------
+const char *auton_names[] = {"Blue", "Red", "Do nothing"};
+const int AUTON_COUNT = 3;
+int selected_auton = 0;
+
+void show_auton()
+{
+    pros::lcd::print(6, "Auton: %s", auton_names[selected_auton]);
+    pros::lcd::set_text(7, "<- prev          next ->");
+}
+
+void on_left_button() // left screen button = previous
+{
+    selected_auton = (selected_auton + AUTON_COUNT - 1) % AUTON_COUNT;
+    show_auton();
+}
+
+void on_right_button() // right screen button = next
+{
+    selected_auton = (selected_auton + 1) % AUTON_COUNT;
+    show_auton();
+}
+
+void autonomous()
+{
+    switch (selected_auton)
+    {
+    case 0:
+        autonomous();
+        break;
+    case 1:
+        autonomous_red();
+        break;
+    }
+}
