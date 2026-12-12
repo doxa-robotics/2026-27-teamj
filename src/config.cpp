@@ -27,7 +27,7 @@ lemlib::Drivetrain drivetrain(&left_mg,                   // left motor group
 pros::Imu imu(17);
 
 // rotation sensor
-pros::Rotation rotation_sensor(10); // rotation sensor on port 10, not reversee
+pros::Rotation rotation_sensor(-10); // rotation sensor on port 10
 
 // vertical tracking wheel
 lemlib::TrackingWheel vertical_tracking_wheel(&rotation_sensor, lemlib::Omniwheel::NEW_2, 1);
@@ -118,7 +118,7 @@ void initialize()
             pros::lcd::print(3, "Motors Heat: %f", left_mg.get_temperature()); // left motors heat
             pros::lcd::print(4, "Motors Heat: %f", right_mg.get_temperature()); //right motors heat
         
-            pros::delay(20);    // delay to save resources
+            pros::delay(500);    // delay to save resources
         } });
 }
 // <3 Jinwoong
