@@ -27,19 +27,28 @@ void run_banshee()
     banshee.move_absolute(-BANSHEE_ANGLE, 220);
 }
 
-// drive straight by a distance in inches (negative = backward)
-void drive(double inches)
+void run_lift_up_to(int position)
 {
-    drivetrain.leftMotors->move_relative(110.7 * inches, 9999);
-    drivetrain.rightMotors->move_relative(110.7 * inches, 9999);
-    pros::delay(1400);
+    lift_mg.move(127);
+    while (lift_mg.get_position() < position)
+    {
+        pros::delay(20);
+    }
+    lift_mg.brake();
 }
 
-// turn by an angle in degrees (positive = right, negative = left)
+void run_lift_down_to(int position)
+{
+    lift_mg.move(-127);
+    while (lift_mg.get_position() > position)
+    {
+        pros::delay(20);
+    }
+    lift_mg.brake();
+}
 
 void autonomous()
 {
-
     chassis.setPose(0, -60.6, 180);
     chassis.moveToPoint(0, -47.1, 3000, {.forwards = false}, false);
     chassis.moveToPoint(0, -70.6, 1000, {.forwards = true}, false);
@@ -50,19 +59,39 @@ void autonomous()
     chassis.moveToPoint(23.5, -47.1, 3000, {.forwards = false}, false);
     run_outtake_reverse(1000);
     run_outtake(1000);
+    chassis.moveToPoint(23.5, -23.5, 3000, {.forwards = false}, false);
+    run_lift_up_to(1000);
+    run_banshee();
+    run_lift_down_to(5);
 
     /*
+    //programming skills
+    void autonomous()
+    {
         chassis.setPose(0, -60.6, 180);
-       run_banshee(1000); // move banshee
-       drive(-12);        // forward 12 inches
-       drive(12);
-       drive(-12); // forward 12 inches
-       drive(12);
-       drive(-24);
-       turn(90);   // turn right 90
-       drive(-24); // forward 12 inches
-       run_outtake(1000);
-       */
+        chassis.moveToPoint(0, -47.1, 3000, {.forwards = false}, false);
+        chassis.moveToPoint(0, -70.6, 1000, {.forwards = true}, false);
+        chassis.moveToPoint(0, -47.1, 3000, {.forwards = false}, false);
+        chassis.moveToPoint(0, -70.6, 1000, {.forwards = true}, false);
+        chassis.moveToPoint(0, -45.2, 3000, {.forwards = false}, false);
+        run_banshee();
+        chassis.moveToPoint(21.5, -47.1, 3000, {.forwards = false}, false);
+        run_outtake_reverse(3000);
+        run_outtake(1000);
+        chassis.moveToPoint(0, 0, 3000, {.forwards = false}, false);
+
+        /*
+            chassis.setPose(0, -60.6, 180);
+           run_banshee(1000); // move banshee
+           drive(-12);        // forward 12 inches
+           drive(12);
+           drive(-12); // forward 12 inches
+           drive(12);
+           drive(-24);
+           turn(90);   // turn right 90
+           drive(-24); // forward 12 inches
+           run_outtake(1000);
+           */
 }
 
 /*
