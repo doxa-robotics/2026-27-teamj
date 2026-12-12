@@ -17,16 +17,14 @@ void run_outtake_reverse(int ms)
 
 void run_outtake(int ms)
 {
-    outtake.move(-127); // same direction as your L2 button
+    outtake.move(127); // same direction as your L2 button
     pros::delay(ms);
     outtake.move(0);
 }
 
-void run_banshee(int ms)
+void run_banshee()
 {
-    banshee.move(127);
-    pros::delay(ms);
-    banshee.move(0);
+    banshee.move_absolute(-BANSHEE_ANGLE, 220);
 }
 
 // drive straight by a distance in inches (negative = backward)
@@ -38,24 +36,20 @@ void drive(double inches)
 }
 
 // turn by an angle in degrees (positive = right, negative = left)
-void turn(double degrees, int timeout = 2000)
-{
-    chassis.turnToHeading(chassis.getPose().theta + degrees, timeout, {}, false);
-}
 
 void autonomous()
 {
 
     chassis.setPose(0, -60.6, 180);
-    banshee.move_absolute(-BANSHEE_ANGLE, 220);
-    drive(-10);
-    drive(10);
-    drive(-12);
-    drive(12);
-    drive(-24);
-    turn(90);
-    drive(-24);
-    outtake.move(-127);
+    chassis.moveToPoint(0, -47.1, 3000, {.forwards = false}, false);
+    chassis.moveToPoint(0, -70.6, 1000, {.forwards = true}, false);
+    chassis.moveToPoint(0, -47.1, 3000, {.forwards = false}, false);
+    chassis.moveToPoint(0, -70.6, 1000, {.forwards = true}, false);
+    chassis.moveToPoint(0, -45.2, 3000, {.forwards = false}, false);
+    run_banshee();
+    chassis.moveToPoint(23.5, -47.1, 3000, {.forwards = false}, false);
+    run_outtake_reverse(1000);
+    run_outtake(1000);
 
     /*
         chassis.setPose(0, -60.6, 180);
